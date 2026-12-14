@@ -1,0 +1,901 @@
+:root {
+  color-scheme: light;
+  font-family: "Bodoni Moda", Didot, "Bodoni 72", Georgia, "Times New Roman", serif;
+  background: #4a7be2;
+  color: #111;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background:
+    linear-gradient(90deg, rgba(10, 30, 100, 0.12), transparent 20% 80%, rgba(10, 30, 100, 0.12)),
+    #4a7be2;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.invitation {
+  width: min(100%, 590px);
+  margin-inline: auto;
+  overflow: hidden;
+  background: #e7edfb;
+  box-shadow: 0 0 42px rgba(10, 25, 80, 0.22);
+  container-type: inline-size;
+  --blend: 14cqw;
+}
+
+.panel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 941 / 1672;
+  overflow: hidden;
+  background: #e7edfb;
+  container-type: inline-size;
+}
+
+/* Fundido entre secciones: cada imagen se superpone a la anterior y entra con un
+   degradé, así no se ven las líneas de corte entre piezas. */
+.panel + .panel {
+  margin-top: calc(var(--blend) * -1);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--blend));
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--blend));
+  pointer-events: none;
+}
+
+.panel + .panel a,
+.panel + .panel button,
+.panel + .panel .date-reveal {
+  pointer-events: auto;
+}
+
+.panel > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.panel--footer {
+  aspect-ratio: 1672 / 941;
+}
+
+.footer-link {
+  position: absolute;
+  z-index: 2;
+  top: 54.8%;
+  width: 6.9%;
+  height: 12.3%;
+}
+
+.footer-link--whatsapp {
+  left: 36.7%;
+}
+
+.footer-link--instagram {
+  left: 46.6%;
+}
+
+.footer-link--website {
+  left: 56.5%;
+}
+
+.footer-link:focus-visible {
+  outline: 3px solid #a8781e;
+  outline-offset: 2px;
+}
+
+/* Invitados: nombre en el espacio central y número dentro de "Tenés __ lugares". */
+.guest-name,
+.guest-places {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  color: #111;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.55);
+}
+
+.guest-name {
+  top: 29%;
+  left: 10%;
+  display: grid;
+  width: 80%;
+  height: 22%;
+  place-items: center;
+  font-family: "Playfair Display", "Bodoni Moda", Georgia, serif;
+  font-size: 9.5cqw;
+  font-weight: 500;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.guest-places {
+  top: 54.4%;
+  left: 26.4%;
+  display: grid;
+  width: 14.5%;
+  height: 5.4%;
+  place-items: center;
+  font-family: "Playfair Display", "Bodoni Moda", Georgia, serif;
+  font-size: 9cqw;
+  font-variant-numeric: lining-nums;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* En la imagen "lugar reservado" la línea es más corta y se recentró 38px. */
+.guest-places--singular {
+  left: 30.44%;
+}
+
+/* Cuenta regresiva: tapa los "00" impresos y escribe los valores reales encima. */
+.countdown {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+.countdown__value {
+  position: absolute;
+  top: 65.9%;
+  display: grid;
+  width: 16.6%;
+  height: 6.6%;
+  place-items: center;
+  background: #e7edfb;
+  box-shadow: 0 0 0.6cqw 0.6cqw #e7edfb;
+  color: #0c0c0c;
+  font-size: 13cqw;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  /* Estira los dígitos para igualar la tipografía condensada del diseño. */
+  transform: scaleY(1.25);
+}
+
+
+.countdown__value--days {
+  left: 7.2%;
+}
+
+.countdown__value--hours {
+  left: 30.4%;
+}
+
+.countdown__value--minutes {
+  left: 53.4%;
+}
+
+.countdown__value--seconds {
+  left: 76.6%;
+}
+
+.hotspot {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hotspot::after {
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  border-radius: inherit;
+  content: "";
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.hotspot:hover::after {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(168, 120, 30, 0.25);
+}
+
+.hotspot:focus-visible {
+  outline: 3px solid #a8781e;
+  outline-offset: 3px;
+}
+
+.hotspot--calendar {
+  top: 88.6%;
+  left: 7.1%;
+  width: 52.6%;
+  height: 5%;
+}
+
+.hotspot--map {
+  top: 70.7%;
+  left: 6.8%;
+  width: 41.8%;
+  height: 5.9%;
+}
+
+.hotspot--gifts {
+  top: 85.7%;
+  left: 12.2%;
+  width: 75.8%;
+  height: 6.7%;
+}
+
+.hotspot--music {
+  top: 42.9%;
+  left: 7.2%;
+  width: 50.3%;
+  height: 4.4%;
+}
+
+.hotspot--bloomkeep-phone {
+  top: 41.9%;
+  left: 37%;
+  width: 26.2%;
+  height: 4.1%;
+  border-radius: 999px;
+}
+
+.hotspot--bloomkeep {
+  top: 82.8%;
+  left: 27.9%;
+  width: 45.2%;
+  height: 5.7%;
+  border-radius: 999px;
+}
+
+.hotspot--confirmation {
+  top: 62.6%;
+  left: 21.8%;
+  width: 57%;
+  height: 5.3%;
+}
+
+.hotspot--confirmation[aria-disabled="true"] {
+  pointer-events: none;
+}
+
+.image-modal {
+  width: fit-content;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+
+.image-modal::backdrop {
+  background: rgb(8 16 42 / 70%);
+  backdrop-filter: blur(3px);
+}
+
+.modal-art {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2.5%;
+  box-shadow: 0 16px 48px rgb(6 14 40 / 38%);
+}
+
+.image-modal--map .modal-art {
+  width: min(92vw, 50.6vh, 460px);
+  width: min(92vw, 50.6dvh, 460px);
+}
+
+.image-modal--gifts .modal-art {
+  width: min(94vw, 60vh, 520px);
+  width: min(94vw, 60dvh, 520px);
+}
+
+.modal-art > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.modal-action {
+  position: absolute;
+  display: block;
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.modal-action:focus-visible {
+  outline: 3px solid #a8781e;
+  outline-offset: 2px;
+  background: rgb(255 255 255 / 14%);
+}
+
+.modal-action--maps,
+.modal-action--waze,
+.modal-action--copy-address {
+  left: 8.6%;
+  width: 63.7%;
+  height: 6%;
+}
+
+.modal-action--maps {
+  top: 50.2%;
+}
+
+.modal-action--waze {
+  top: 57.8%;
+}
+
+.modal-action--copy-address {
+  top: 65.4%;
+}
+
+.modal-action--close-map {
+  top: 6.3%;
+  left: 84.1%;
+  width: 10.6%;
+  height: 6%;
+  border-radius: 50%;
+}
+
+.modal-action--copy-alias {
+  top: 44.2%;
+  left: 21%;
+  width: 58%;
+  height: 5.6%;
+  border-radius: 999px;
+}
+
+.modal-action--close-gifts {
+  top: 14%;
+  left: 75.6%;
+  width: 9.4%;
+  height: 5.8%;
+  border-radius: 50%;
+}
+
+.modal-toast {
+  position: absolute;
+  z-index: 2;
+  top: 4%;
+  left: 50%;
+  max-width: 80%;
+  margin: 0;
+  padding: 0.55em 1em;
+  border-radius: 999px;
+  background: rgb(20 50 130 / 92%);
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: clamp(0.8rem, 3.2vw, 1rem);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -8px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.modal-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hotspot::after,
+  .modal-toast {
+    transition: none;
+  }
+}
+
+/* Raspadita de fecha (mismo efecto que la invitación de Vicky). */
+.panel--date > img {
+  transform-origin: 50% 40%;
+}
+
+.date-reveal {
+  position: absolute;
+  z-index: 30;
+  overflow: hidden;
+  background: #fefefe;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+}
+
+.date-reveal.is-initialized {
+  background: transparent;
+}
+
+.date-reveal[hidden] {
+  display: none;
+}
+
+.date-reveal__canvas {
+  position: absolute;
+  display: block;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  cursor: ew-resize;
+}
+
+.date-reveal__copy {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  width: 86%;
+  translate: -50% -50%;
+  color: #111;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+
+.date-reveal.is-scratching .date-reveal__copy {
+  opacity: 0.28;
+  transform: scale(0.98);
+}
+
+.date-reveal__copy p {
+  margin: 0;
+  font-size: 5.6cqw;
+  letter-spacing: 0.17em;
+}
+
+.date-reveal__copy > span:not(.date-reveal__star) {
+  margin-top: 12px;
+  font-size: 3.9cqw;
+  font-style: italic;
+  letter-spacing: 0.06em;
+}
+
+.date-reveal__gesture {
+  position: relative;
+  width: min(190px, 54%);
+  height: 76px;
+  margin-top: 22px;
+  transition: opacity 180ms ease;
+}
+
+.date-reveal__gesture-trace {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+  fill: none;
+  stroke: rgb(5 5 5 / 22%);
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+}
+
+.date-reveal__gesture > img {
+  position: absolute;
+  top: -19px;
+  left: -19px;
+  width: 44px;
+  height: auto;
+  offset-path: path("M154 10 C42 8 34 30 94 37 C156 44 150 68 36 66");
+  offset-rotate: 0deg;
+  animation: date-gesture-swipe 2.2s ease-in-out infinite;
+}
+
+.date-reveal.has-interacted .date-reveal__gesture,
+.date-reveal.is-scratching .date-reveal__gesture {
+  opacity: 0;
+}
+
+@keyframes date-gesture-swipe {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+
+  10%,
+  88% {
+    opacity: 1;
+  }
+
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+.date-reveal__copy button {
+  margin-top: 24px;
+  padding: 10px 16px;
+  border: 0;
+  border-bottom: 1px solid #111;
+  background: transparent;
+  color: #111;
+  font-family: Arial, sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.date-reveal__star,
+.date-magic span {
+  position: absolute;
+  width: 15px;
+  aspect-ratio: 1;
+  background: #111;
+  clip-path: polygon(50% 0, 57% 41%, 100% 50%, 57% 59%, 50% 100%, 43% 59%, 0 50%, 43% 41%);
+}
+
+.date-magic span {
+  background: #dcb45a;
+}
+
+.date-reveal__star--one {
+  top: -70px;
+  left: 8%;
+}
+
+.date-reveal__star--two {
+  top: -32px;
+  right: 4%;
+  width: 10px;
+}
+
+.date-reveal__star--three {
+  right: 16%;
+  bottom: -70px;
+  width: 12px;
+}
+
+.date-reveal.is-finishing {
+  pointer-events: none;
+  animation: date-cover-out 360ms ease-in forwards;
+}
+
+.date-magic {
+  position: absolute;
+  top: 30%;
+  left: 42%;
+  z-index: 35;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.date-magic span {
+  top: -7px;
+  left: -7px;
+  opacity: 0;
+}
+
+.date-magic.is-active span {
+  animation: date-magic-star 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.panel--date.is-revealed > img {
+  animation: date-image-enter 720ms 80ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes date-cover-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes date-magic-star {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(0) scale(0.35);
+  }
+
+  28% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(var(--distance)) scale(1.05);
+  }
+}
+
+@keyframes date-image-enter {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .date-magic {
+    display: none;
+  }
+
+  .date-reveal__gesture > img {
+    animation: none;
+    offset-distance: 50%;
+  }
+
+  .panel--date.is-revealed > img {
+    animation: date-simple-fade 260ms ease-out both;
+  }
+
+  @keyframes date-simple-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* Botón flotante de música. */
+.audio-toggle {
+  position: fixed;
+  z-index: 850;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: grid;
+  width: 56px;
+  aspect-ratio: 1;
+  padding: 0;
+  place-items: center;
+  border: 1.5px solid #dcb45a;
+  border-radius: 50%;
+  background: rgb(14 12 13 / 92%);
+  box-shadow: 0 5px 16px rgb(10 25 80 / 32%);
+  color: #f3d58a;
+  cursor: pointer;
+  transition: transform 180ms ease, background-color 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.audio-toggle[hidden] {
+  display: none;
+}
+
+.audio-toggle:hover {
+  transform: scale(1.06);
+}
+
+.audio-toggle:focus-visible {
+  outline: 3px solid #dcb45a;
+  outline-offset: 3px;
+}
+
+.audio-toggle__note {
+  font: 700 1.7rem/1 Georgia, serif;
+  transform: translate(-2px, -1px);
+}
+
+.audio-toggle.is-playing .audio-toggle__note {
+  animation: audio-note-pulse 1.15s ease-in-out infinite;
+}
+
+.audio-toggle__state {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #0e0c0d;
+  border-radius: 50%;
+  background: #dcb45a;
+}
+
+/* Triángulo de play cuando está pausada. */
+.audio-toggle__state::before {
+  position: absolute;
+  top: 3.5px;
+  left: 5px;
+  width: 0;
+  height: 0;
+  border-top: 3.5px solid transparent;
+  border-bottom: 3.5px solid transparent;
+  border-left: 5px solid #0e0c0d;
+  content: "";
+}
+
+/* Dos barras de pausa cuando suena. */
+.audio-toggle.is-playing .audio-toggle__state::before {
+  top: 3.5px;
+  left: 3.5px;
+  width: 6px;
+  height: 7px;
+  border: 0;
+  background: linear-gradient(90deg, #0e0c0d 0 2px, transparent 2px 4px, #0e0c0d 4px 6px);
+}
+
+@keyframes audio-note-pulse {
+  0%, 100% { transform: translate(-2px, -1px) scale(1); }
+  50% { transform: translate(-2px, -1px) scale(1.13); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audio-toggle.is-playing .audio-toggle__note {
+    animation: none;
+  }
+}
+
+/* Intro: pantalla de bienvenida para entrar con o sin música. */
+body.intro-is-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.invitation-intro {
+  position: fixed;
+  z-index: 900;
+  inset: 0;
+  display: grid;
+  height: 100vh;
+  height: 100dvh;
+  place-items: center;
+  overflow: hidden;
+  background: #0b090a;
+}
+
+.invitation-intro__stage {
+  position: relative;
+  width: min(100vw, 56.28vh);
+  width: min(100vw, 56.28dvh);
+  aspect-ratio: 941 / 1672;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgb(201 162 75 / 18%);
+}
+
+.invitation-intro__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.intro-action {
+  position: absolute;
+  z-index: 3;
+  left: 15.9%;
+  width: 68.2%;
+  height: 6.4%;
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.intro-action--music {
+  top: 66.35%;
+}
+
+.intro-action--silent {
+  top: 74.45%;
+}
+
+.intro-action:hover {
+  background: rgb(255 255 255 / 10%);
+}
+
+.intro-action:focus-visible {
+  outline: 3px solid #dcb45a;
+  outline-offset: 3px;
+}
+
+.intro-action:disabled {
+  cursor: default;
+}
+
+.invitation-intro.is-leaving {
+  animation: intro-leave 900ms ease forwards;
+}
+
+.invitation-intro.is-leaving .invitation-intro__stage {
+  animation: intro-stage-leave 900ms ease forwards;
+}
+
+@keyframes intro-leave {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-stage-leave {
+  to {
+    transform: scale(1.06);
+  }
+}
+
+body.intro-is-open .audio-toggle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invitation-intro.is-leaving {
+    animation-duration: 250ms;
+  }
+
+  .invitation-intro.is-leaving .invitation-intro__stage {
+    animation: none;
+  }
+}
+
+/* Hasta descubrir la fecha no se puede seguir bajando. */
+.date-locked .panel--date ~ .panel {
+  display: none;
+}
+
+/* Portada: estrellitas que prenden y apagan. */
+.cover-stars {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cover-stars i {
+  position: absolute;
+  width: var(--size);
+  aspect-ratio: 1;
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  background: #f4cf74;
+  clip-path: polygon(50% 0, 57% 41%, 100% 50%, 57% 59%, 50% 100%, 43% 59%, 0 50%, 43% 41%);
+  animation: star-twinkle var(--time) ease-in-out var(--delay) infinite;
+}
+
+.cover-stars .is-white {
+  background: #fff;
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-stars i {
+    animation: none;
+  }
+}

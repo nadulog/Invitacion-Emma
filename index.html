@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta name="theme-color" content="#4a7be2" />
+    <meta
+      name="description"
+      content="Tacos altos, brillo y mucha música: mi gran noche se acerca y no la imagino sin vos. ¡Te espero! 💙✨"
+    />
+    <link rel="canonical" href="__URL__/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="__URL__/" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="Mis XV · Emma" />
+    <meta property="og:title" content="Mis XV · Emma" />
+    <meta
+      property="og:description"
+      content="Tacos altos, brillo y mucha música: mi gran noche se acerca y no la imagino sin vos. ¡Te espero! 💙✨"
+    />
+    <meta property="og:image" content="__URL__/assets/compartir-emma.jpg" />
+    <meta property="og:image:secure_url" content="__URL__/assets/compartir-emma.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Emma, con tacos altos y estrellas doradas sobre fondo azul" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mis XV · Emma" />
+    <meta name="twitter:image" content="__URL__/assets/compartir-emma.jpg" />
+    <title>Mis XV · Emma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Playfair+Display:wght@500&display=swap"
+    />
+    <link rel="preload" as="image" href="assets/intro.webp?v=2" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/portada.webp?v=3" />
+    <link rel="stylesheet" href="styles.css?v=2" />
+  </head>
+  <body class="intro-is-open date-locked">
+    <div class="invitation-intro" role="dialog" aria-modal="true" aria-label="Bienvenida a los XV de Emma">
+      <div class="invitation-intro__stage">
+        <img
+          class="invitation-intro__image"
+          src="assets/intro.webp?v=2"
+          alt="Emma, mis XV, 12 de febrero de 2027. ¿Cómo querés entrar?"
+          width="941"
+          height="1672"
+        />
+        <button id="introWithMusic" class="intro-action intro-action--music" type="button">
+          <span class="sr-only">Entrar con música</span>
+        </button>
+        <button id="introWithoutMusic" class="intro-action intro-action--silent" type="button">
+          <span class="sr-only">Entrar sin música</span>
+        </button>
+      </div>
+    </div>
+
+    <main id="invitationMain" class="invitation" tabindex="-1" aria-label="Invitación a los XV años de Emma">
+      <section class="panel panel--cover" aria-labelledby="cover-title">
+        <h1 id="cover-title" class="sr-only">Mis XV, Emma</h1>
+        <img
+          src="assets/portada.webp?v=3"
+          alt="Emma, mis XV"
+          width="941"
+          height="1672"
+          fetchpriority="high"
+        />
+        <div class="cover-stars" aria-hidden="true">
+          <i style="left: 14%; top: 33%; --size: 4.4cqw; --delay: -0s; --time: 2.6s"></i>
+          <i style="left: 86%; top: 48%; --size: 5cqw; --delay: -0.9s; --time: 3s"></i>
+          <i style="left: 21%; top: 58%; --size: 3.2cqw; --delay: -1.6s; --time: 2.4s"></i>
+          <i style="left: 91%; top: 28%; --size: 3cqw; --delay: -0.4s; --time: 2.8s"></i>
+          <i style="left: 9%; top: 68%; --size: 3.8cqw; --delay: -2.1s; --time: 3.2s"></i>
+          <i style="left: 82%; top: 67%; --size: 2.8cqw; --delay: -1.2s; --time: 2.3s"></i>
+          <i style="left: 7%; top: 8%; --size: 2.6cqw; --delay: -1.4s; --time: 2.7s"></i>
+          <i style="left: 93%; top: 9%; --size: 3cqw; --delay: -2.3s; --time: 2.5s"></i>
+          <i class="is-white" style="left: 7%; top: 22%; --size: 2.2cqw; --delay: -0.7s; --time: 2.2s"></i>
+          <i class="is-white" style="left: 93%; top: 19%; --size: 2cqw; --delay: -1.8s; --time: 2.6s"></i>
+          <i class="is-white" style="left: 27%; top: 27%; --size: 2.2cqw; --delay: -2.5s; --time: 2.9s"></i>
+          <i class="is-white" style="left: 79%; top: 24%; --size: 2.2cqw; --delay: -0.2s; --time: 2.4s"></i>
+          <i class="is-white" style="left: 35%; top: 37%; --size: 2cqw; --delay: -1.1s; --time: 2.1s"></i>
+          <i class="is-white" style="left: 8%; top: 45%; --size: 2.4cqw; --delay: -2.8s; --time: 2.8s"></i>
+          <i style="left: 7%; top: 60%; --size: 2.2cqw; --delay: -0.5s; --time: 2.5s"></i>
+          <i style="left: 68%; top: 38%; --size: 2.4cqw; --delay: -1.9s; --time: 2.7s"></i>
+          <i class="is-white" style="left: 77%; top: 41%; --size: 1.9cqw; --delay: -2.6s; --time: 2.2s"></i>
+          <i style="left: 93%; top: 38%; --size: 2.2cqw; --delay: -1.5s; --time: 2.4s"></i>
+          <i class="is-white" style="left: 69%; top: 51%; --size: 2cqw; --delay: -0.3s; --time: 2.6s"></i>
+          <i class="is-white" style="left: 92%; top: 58%; --size: 2.2cqw; --delay: -2.2s; --time: 2.9s"></i>
+          <i class="is-white" style="left: 14%; top: 51%; --size: 1.9cqw; --delay: -1s; --time: 2.3s"></i>
+          <i class="is-white" style="left: 27%; top: 66%; --size: 2cqw; --delay: -2.9s; --time: 2.5s"></i>
+          <i style="left: 37%; top: 60%; --size: 1.8cqw; --delay: -1.7s; --time: 2.2s"></i>
+          <i style="left: 91%; top: 73%; --size: 2.2cqw; --delay: -0.6s; --time: 2.7s"></i>
+          <i class="is-white" style="left: 17%; top: 75%; --size: 2cqw; --delay: -1.3s; --time: 2.4s"></i>
+          <i class="is-white" style="left: 46%; top: 30.5%; --size: 1.8cqw; --delay: -2.4s; --time: 2.3s"></i>
+        </div>
+      </section>
+
+      <section class="panel panel--guests" aria-labelledby="guests-title">
+        <h2 id="guests-title" class="sr-only">Invitación personalizada</h2>
+        <img
+          id="imagen-invitados"
+          src="assets/invitados.webp"
+          alt="Esta invitación es especialmente para vos. Tenés lugares reservados"
+          width="941"
+          height="1672"
+          loading="lazy"
+        />
+        <p id="nombres-invitados" class="guest-name"></p>
+        <p id="cantidad-lugares" class="guest-places"></p>
+      </section>
+
+      <section class="panel panel--countdown" aria-labelledby="countdown-title">
+        <h2 id="countdown-title" class="sr-only">Cuenta regresiva</h2>
+        <img
+          src="assets/cuenta-regresiva.webp"
+          alt="Falta poco para mi gran noche"
+          width="941"
+          height="1672"
+          loading="lazy"
+        />
+        <div class="countdown" role="timer" aria-live="off" aria-label="Tiempo restante para la fiesta">
+          <span id="days" class="countdown__value countdown__value--days">00</span>
+          <span id="hours" class="countdown__value countdown__value--hours">00</span>
+          <span id="minutes" class="countdown__value countdown__value--minutes">00</span>
+          <span id="seconds" class="countdown__value countdown__value--seconds">00</span>
+        </div>
+      </section>
+
+      <section class="panel panel--date" aria-labelledby="date-title">
+        <h2 id="date-title" class="sr-only">Fecha y hora</h2>
+        <img
+          src="assets/fecha-hora.webp"
+          alt="12 de febrero de 2027, de 21:00 a 05:00 horas"
+          width="941"
+          height="1672"
+          loading="lazy"
+        />
+        <button id="calendarButton" class="hotspot hotspot--calendar" type="button">
+          <span class="sr-only">Agregar el evento al calendario</span>
+        </button>
+
+        <div class="date-reveal" id="dateReveal" aria-label="Deslizá varias veces para descubrir la fecha">
+          <canvas class="date-reveal__canvas" id="dateRevealCanvas" aria-hidden="true"></canvas>
+          <div class="date-reveal__copy">
+            <span class="date-reveal__star date-reveal__star--one" aria-hidden="true"></span>
+            <span class="date-reveal__star date-reveal__star--two" aria-hidden="true"></span>
+            <span class="date-reveal__star date-reveal__star--three" aria-hidden="true"></span>
+            <p>DESLIZÁ PARA DESCUBRIR</p>
+            <span>Pasá el dedo varias veces</span>
+            <div class="date-reveal__gesture" aria-hidden="true">
+              <svg class="date-reveal__gesture-trace" viewBox="0 0 190 76" preserveAspectRatio="none">
+                <path d="M154 10 C42 8 34 30 94 37 C156 44 150 68 36 66" />
+              </svg>
+              <img src="assets/date-reveal-hand.png" alt="" />
+            </div>
+            <button id="dateRevealButton" type="button">REVELAR FECHA</button>
+          </div>
+        </div>
+
+        <div class="date-magic" id="dateMagic" aria-hidden="true">
+          <span style="--angle: -12deg; --distance: 92px"></span>
+          <span style="--angle: 24deg; --distance: 76px"></span>
+          <span style="--angle: 61deg; --distance: 104px"></span>
+          <span style="--angle: 108deg; --distance: 82px"></span>
+          <span style="--angle: 154deg; --distance: 98px"></span>
+          <span style="--angle: 203deg; --distance: 78px"></span>
+          <span style="--angle: 246deg; --distance: 106px"></span>
+          <span style="--angle: 302deg; --distance: 88px"></span>
+        </div>
+      </section>
+
+      <section class="panel panel--map" aria-labelledby="map-title">
+        <h2 id="map-title" class="sr-only">Cómo llegar</h2>
+        <img
+          src="assets/como-llegar.webp"
+          alt="Nos encontramos en Jano's Costanera"
+          width="941"
+          height="1672"
+          loading="lazy"
+        />
+        <button id="openMapModal" class="hotspot hotspot--map" type="button">
+          <span class="sr-only">Ver opciones para llegar</span>
+        </button>
+      </section>
+
+      <section class="panel panel--dress-code" aria-labelledby="dress-code-title">
+        <h2 id="dress-code-title" class="sr-only">Código de vestimenta</h2>
+        <img
+          src="assets/dress-code.webp"
+          alt="Dress code elegante. Se reserva el color azul"
+          width="941"
+          height="1672"
+          loading="lazy"
+        />
+      </section>
+
+      <section class="panel panel--gifts" aria-labelledby="gifts-title">
+        <h2 id="gifts-title" class="sr-only">Regalos</h2>
+        <img
+          src="assets/regalos.webp"
+          alt="Tu presencia es lo más importante. Si querés hacerme un regalo, ver más"
+          width="941"
+          height="1672"
+          loading="lazy"
+        />
+        <button id="openGiftsModal" class="hotspot hotspot--gifts" type="button">
+          <span class="sr-only">Ver datos para regalo</span>
+        </button>
+      </section>
+
+      <section class="panel panel--music" aria-labelledby="music-title">
+        <h2 id="music-title" class="sr-only">Música</h2>
+        <img
+          src="assets/musica.webp?v=2"
+          alt="Armemos juntos la playlist de mi fiesta. Agregá esa canción que no puede faltar"
+          width="941"
+          height="1672"
+          loading="lazy"
+        />
+        <a
+          class="hotspot hotspot--music"
+          href="https://open.spotify.com/playlist/0EonfnIX6JHCgcTLDD5i3E?si=c7O3m89CRGq8uOxlgWLAFw&amp;utm_source=whatsapp&amp;pi=L0TYfVt8RNulM&amp;pt=242e20669b2f9638cc9c6cd4617b32ef"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span class="sr-only">Agregar canción a la playlist</span>
+        </a>
+      </section>
+
+      <section class="panel panel--bloomkeep" aria-labelledby="bloomkeep-title">
+        <h2 id="bloomkeep-title" class="sr-only">BloomKeep</h2>
+        <img
+          src="assets/bloomkeep.webp?v=3"
+          alt="BloomKeep: entrá y compartí tus fotos y mensajes y reviví cada momento"
+          width="941"
+          height="1672"
+          loading="lazy"
+        />
+        <a
+          class="hotspot hotspot--bloomkeep-phone"
+          href="https://app.bloomkeep.site/emma-15"
+          target="_blank"
+          rel="noreferrer"
+          tabindex="-1"
+          aria-hidden="true"
+        ></a>
+        <a
+          class="hotspot hotspot--bloomkeep"
+          href="https://app.bloomkeep.site/emma-15"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span class="sr-only">Ingresar a BloomKeep</span>
+        </a>
+      </section>
+
+      <section class="panel panel--confirmation" aria-labelledby="confirmation-title">
+        <h2 id="confirmation-title" class="sr-only">Confirmación de asistencia</h2>
+        <img
+          src="assets/confirmacion.webp"
+          alt="¿Venís? Quiero festejar esta noche con vos. Confirmar asistencia antes del 10 de enero"
+          width="941"
+          height="1672"
+          loading="lazy"
+        />
+        <a
+          id="boton-confirmar"
+          class="hotspot hotspot--confirmation"
+          aria-label="Confirmar asistencia"
+          aria-disabled="true"
+        >
+          <span class="sr-only">Confirmar asistencia</span>
+        </a>
+      </section>
+
+      <section class="panel panel--photo" aria-labelledby="photo-title">
+        <h2 id="photo-title" class="sr-only">Te espero</h2>
+        <img
+          src="assets/te-espero.webp"
+          alt="Te espero, Emma"
+          width="941"
+          height="1672"
+          loading="lazy"
+        />
+      </section>
+
+      <footer class="panel panel--footer" aria-label="BloomDate y redes sociales">
+        <img
+          src="assets/footer-bloomdate.webp"
+          alt="Hecho con amor por BloomDate. WhatsApp, Instagram y sitio web"
+          width="1672"
+          height="941"
+          loading="lazy"
+        />
+        <a
+          class="footer-link footer-link--whatsapp"
+          href="https://wa.me/541140436324"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Contactar a BloomDate por WhatsApp"
+        ></a>
+        <a
+          class="footer-link footer-link--instagram"
+          href="https://www.instagram.com/bloomdate.invitaciones/"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Ver BloomDate Invitaciones en Instagram"
+        ></a>
+        <a
+          class="footer-link footer-link--website"
+          href="https://bloomdate-site.netlify.app/"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Visitar el sitio web de BloomDate"
+        ></a>
+      </footer>
+    </main>
+
+    <dialog id="mapModal" class="image-modal image-modal--map" aria-label="Opciones para llegar a Jano's Costanera">
+      <div class="modal-art">
+        <img
+          src="assets/modal-ubicacion.webp"
+          alt="Jano's Costanera, Av. Costanera Rafael Obligado 6340, C1428, Ciudad Autónoma de Buenos Aires"
+          width="941"
+          height="1672"
+        />
+        <a
+          class="modal-action modal-action--maps"
+          href="https://www.google.com/maps/search/?api=1&amp;query=Jano%27s%20Costanera%2C%20Av.%20Costanera%20Rafael%20Obligado%206340%2C%20C1428%20CABA"
+          target="_blank"
+          rel="noreferrer"
+        ><span class="sr-only">Abrir con Google Maps</span></a>
+        <a
+          class="modal-action modal-action--waze"
+          href="https://www.waze.com/ul?q=Av.%20Costanera%20Rafael%20Obligado%206340%2C%20Buenos%20Aires&amp;navigate=yes"
+          target="_blank"
+          rel="noreferrer"
+        ><span class="sr-only">Abrir con Waze</span></a>
+        <button
+          class="modal-action modal-action--copy-address"
+          type="button"
+          data-copy="Jano's Costanera, Av. Costanera Rafael Obligado 6340, C1428, Ciudad Autónoma de Buenos Aires"
+          data-copy-message="Dirección copiada"
+        ><span class="sr-only">Copiar dirección</span></button>
+        <button class="modal-action modal-action--close-map" type="button" data-close-modal>
+          <span class="sr-only">Cerrar</span>
+        </button>
+        <p class="modal-toast" aria-live="polite"></p>
+      </div>
+    </dialog>
+
+    <dialog id="giftsModal" class="image-modal image-modal--gifts" aria-label="Datos para regalo">
+      <div class="modal-art">
+        <img
+          src="assets/modal-regalos.webp"
+          alt="Datos para tu regalo: alias emma.555.claro.mp, titular Emma Sofía Rolzhauzer"
+          width="1024"
+          height="1536"
+        />
+        <button
+          class="modal-action modal-action--copy-alias"
+          type="button"
+          data-copy="emma.555.claro.mp"
+          data-copy-message="Alias copiado"
+        ><span class="sr-only">Copiar alias emma.555.claro.mp</span></button>
+        <button class="modal-action modal-action--close-gifts" type="button" data-close-modal>
+          <span class="sr-only">Cerrar</span>
+        </button>
+        <p class="modal-toast" aria-live="polite"></p>
+      </div>
+    </dialog>
+
+    <button
+      id="audioToggle"
+      class="audio-toggle"
+      type="button"
+      aria-label="Reproducir música"
+      aria-pressed="false"
+      hidden
+    >
+      <span class="audio-toggle__note" aria-hidden="true">♫</span>
+      <span class="audio-toggle__state" aria-hidden="true"></span>
+    </button>
+    <audio id="invitationAudio" src="assets/musica.mp3?v=2" loop preload="metadata"></audio>
+
+    <script src="script.js?v=2"></script>
+    <script src="assets/invitation-personalization.js?v=1"></script>
+  </body>
+</html>
