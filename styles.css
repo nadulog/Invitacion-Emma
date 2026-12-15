@@ -1,7 +1,7 @@
 :root {
   color-scheme: light;
   font-family: "Bodoni Moda", Didot, "Bodoni 72", Georgia, "Times New Roman", serif;
-  background: #4a7be2;
+  background: #17275f;
   color: #111;
   font-synthesis: none;
 }
@@ -14,7 +14,7 @@ html {
   scroll-behavior: smooth;
   background:
     linear-gradient(90deg, rgba(10, 30, 100, 0.12), transparent 20% 80%, rgba(10, 30, 100, 0.12)),
-    #4a7be2;
+    #17275f;
 }
 
 body {
@@ -35,7 +35,7 @@ a {
   width: min(100%, 590px);
   margin-inline: auto;
   overflow: hidden;
-  background: #e7edfb;
+  background: #dee3ef;
   box-shadow: 0 0 42px rgba(10, 25, 80, 0.22);
   container-type: inline-size;
   --blend: 14cqw;
@@ -46,7 +46,7 @@ a {
   width: 100%;
   aspect-ratio: 941 / 1672;
   overflow: hidden;
-  background: #e7edfb;
+  background: #dee3ef;
   container-type: inline-size;
 }
 
@@ -161,8 +161,8 @@ a {
   width: 16.6%;
   height: 6.6%;
   place-items: center;
-  background: #e7edfb;
-  box-shadow: 0 0 0.6cqw 0.6cqw #e7edfb;
+  background: #dee3ef;
+  box-shadow: 0 0 0.6cqw 0.6cqw #dee3ef;
   color: #0c0c0c;
   font-size: 13cqw;
   font-variant-numeric: lining-nums tabular-nums;
